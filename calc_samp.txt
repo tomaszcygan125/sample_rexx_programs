@@ -1,0 +1,52 @@
+/* this rexx module is a simple calculator*/
+say 'hello welcome in my calculator'
+say ' '
+say 'please tell me what operation do you want to do'
+say 'multiply divide, subtract, add'
+op_correct=0
+do until op_correct=1
+  parse pull operation_in
+  select
+     when operation_in /= 'multiply',
+        & operation_in /= 'add',
+        & operation_in /= 'subtract',
+        & operation_in /= 'divide' then
+        do
+         say 'invalid operation try again'
+        end
+     otherwise
+        do
+         op_correct=1
+        end
+  end /* do */
+end
+say 'please provide your numbers '
+parse pull num1 num2
+select
+  when operation_in = 'multiply' then
+       do
+       say num1*num2
+       end
+  when operation_in = 'subtract' then
+       do
+       say num1-num2
+       end
+  when operation_in = 'add' then
+       do
+       say num1+num2
+       end
+  when operation_in = 'divide' then
+       do
+        if num2=0 then
+         do
+          say 'you cannot divide by zero'
+          exit
+         end
+        say num1/num2
+       end
+  otherwise
+       do
+         say 'serious error'
+       end
+end
+say 'end of the program'
