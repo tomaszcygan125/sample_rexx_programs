@@ -1,0 +1,133 @@
+/* Rexx
+
+  Choose functions from the following list to accomplish the
+  requested tasks:
+
+         ABBREV             RIGHT         WORD
+         INSERT             SPACE         WORDS
+         JUSTIFY            SUBSTR        DELSTR
+         LEFT               SUBWORD
+         LENGTH             TRANSLATE
+         OVERLAY            WORDINDEX
+         POS                WORDPOS
+
+   In this exercise, any reference to a word includes text
+   surrounded by blanks or commas.
+
+   Answers 1 through 13 require only one function.
+
+   Starting at number 14 some answers will require more than one
+   function to achieve the desired results.
+
+   Use command %FCHK to check your answers.
+*/
+
+s1 = 'APROFLERILISTBOPYTY'
+s2 = 'aa     bbb   cccc  ee      fff       gg'
+s3 = 'CAR, DOG, CAT,T BIRD,MAN'
+
+
+
+
+/*************** 1 *****************/
+Say 1.,
+  'Code a function to execute columns 10 through 14 of s1 as a command.'
+  /* Place answer here */
+  substr(s1,10,5) /* execute 10 thru 14 */
+/*************** 2 *****************/
+Say 2.,
+  'Display the last five characters of s1.'
+  /* Place answer here */
+  say right(s1,5)
+/*************** 3 *****************/
+Say 3.,
+  'Display the first five characters of s1.'
+  /* Place answer here */
+  say left(s1,5)
+/*************** 4 *****************/
+Say 4.,
+  'Display the length of s1.'
+  /* Place answer here */
+  say length(s1)
+/*************** 5 *****************/
+Say 5.,
+  'Display the fourth word of S2.'
+  /* Place answer here */
+  say word(s2,4)
+/*************** 6 *****************/
+Say 6.,
+  'Display the number of words in s2.'
+  /* Place answer here */
+  say words(s2)
+/*************** 7 *****************/
+Say 7.,
+  'Display the column number of the fourth word of s2.'
+  /* Place answer here */
+  say wordindex(s2,4)
+/*************** 8 *****************/
+Say 8.,
+  'Display the third through the fifth word of s2.'
+  /* Place answer here */
+  say subword(s2,3,3)
+/*************** 9 *****************/
+Say 9.,
+  'Display s2 so that there is only one space between each word.'
+  /* Place answer here */
+  say space(s2)
+/************** 10 *****************/
+Say 10.,
+  'Display s2 so that each word is separated by one comma (aa,bbb,c).'
+  /* Place answer here */
+  say space(s2,1,',')
+/************** 11 *****************/
+Say 11.,
+  'Change each blank in s2 into a comma.'
+  /* Place answer here */
+  say translate(s2,',',' ')
+/************** 12 *****************/
+Say 12.,
+  'Display s2 so you can verify the previous change.'
+  /* Place answer here */
+  say s2
+/************** 13 *****************/
+Say 13.,
+  "Display the column number of the first occurance of 'T' in s3."
+  /* Place answer here */
+  say pos('T',s3)
+/************** 14 *****************/
+Say 14. 'Converting the commas to blanks,',
+  "display the word number of the word 'T' in s3."
+  /* Place answer here */
+  say wordpos('T', translate(s3,' ',','))
+/************** 15 *****************/
+Say 15. 'Converting the commas to blanks,',
+  "display the number of words in s3."
+  /* Place answer here */
+  say words(translate(s3,' ',','))
+/************** 16 *****************/
+Say 16.,
+  "Insert 'PIG, ' into s3 after column 9."
+  /* Place answer here */
+  s3 = insert('PIG, ',s3,9,5)
+/************** 17 *****************/
+Say 17.,
+  "Display s3."
+  /* Place answer here */
+  say s3
+/************** 18 *****************/
+Say 18.,
+  "Replace 'CAT' with 'RAT' in S3."
+  /* Place answer here */
+  parse var s3 przedcat  'CAT'  pocat
+  s3 = przedcat || 'RAT'  || pocat
+/************** 19 *****************/
+Say 19.,
+  "Display s3 with no blanks (CAR,DOG,RAT,...)."
+  /* Place answer here */
+  say space(translate(s3,' ',','),1,',')
+/************** 20 *****************/
+Say 20.,
+  "Display s3 with the character positions containing 'T ' deleted."
+  /* Place answer here */
+  say delstr(s3,pos('T ',s3),2)
+Exit
