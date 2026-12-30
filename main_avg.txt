@@ -1,0 +1,20 @@
+/* accept series of numbers run summit to sum it and calc avg*/
+/* input can be blank or comma delimited                     */
+/* exec will translate it to be blank delimited              */
+parse arg input
+input=translate(input,' ',',')
+input=space(input,1,' ')
+Say 'input is ' input
+call SUMMIT input
+say 'result is ' result
+if result='error' then
+ do
+  say 'operation failed'
+  exit
+ end
+cnt = words(input)
+begining = space(subword(input,1,cnt-1),1,',')
+endi     = word(input,cnt)
+say 'The average of ' begining ' and ' endi ' is ' result/cnt
+exit
+ 

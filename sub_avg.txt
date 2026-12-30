@@ -1,0 +1,14 @@
+/* rexx program that will accept unknown number of numeric values */
+/* it will return sum of it */
+parse arg input
+if words(input) = 0 then
+  return 'error'
+sum=0
+do  i=1 to words(input)
+   if datatype(word(input,i),'N') then
+     sum = sum + word(input,i) /* process each word */
+   else
+     return 'error'
+end
+return sum
+ 
