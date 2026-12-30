@@ -1,0 +1,55 @@
+/* REXX - error handling demo */
+signal on syntax
+signal on novalue
+signal on error
+signal on failure
+signal on halt
+
+parse upper arg test .
+select
+  when test = 'SYNTAX'  then x = 'abc' * 5
+  when test = 'NOVALUE' then say no_such_variable
+  when test = 'ERROR'   then address tso "LISTDS 'NO.SUCH.DATASET'"
+  when test = 'FAILURE' then address tso "NOSUCHCM"
+  otherwise say 'Use: SYNTAX, NOVALUE, ERROR or FAILURE'
+end
+exit 0
+
+/*---------------- common error handler ----------------*/
+syntax:
+novalue:
+error:
+failure:
+halt:
+  err_line = sigl                 /* save first            */
+  if symbol('RC') = 'VAR' then err_rc = rc
+  else err_rc = 'n/a'
+  signal off syntax               /* avoid error loops     */
+  signal off novalue
+  signal off error
+  signal off failure
+  signal off halt
+
+  cond = condition('C')
+  parse source system how name dd dsn .
+
+  say copies('=', 60)
+  say 'Condition   :' cond
+  say 'Description :' condition('D')
+  say 'Trapped by  :' condition('I')
+  say 'Trap status :' condition('S')
+  say 'Exec        :' name '('how', system' system')'
+  say 'Library     :' dsn '(DD' dd')'
+  say 'Line        :' err_line
+  say 'Source      :' strip(sourceline(err_line))
+  select
+    when cond = 'SYNTAX' then
+      say 'REXX error  :' err_rc '-' errortext(err_rc)
+    when cond = 'ERROR' | cond = 'FAILURE' then
+      say 'Command RC  :' err_rc
+    otherwise nop
+  end
+  say 'Date / time :' date() time()
+  say 'User        :' userid()
+  say copies('=', 60)
+  exit 12
