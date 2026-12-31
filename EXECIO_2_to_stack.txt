@@ -1,0 +1,27 @@
+/* this rexx code will read dataset into stack */
+/* and then print data from stack into screen */
+say 'please provide dataset name'
+Parse Pull datasetName
+say   sysdsn(datasetName)
+ if sysdsn(datasetName) \= 'OK' then
+   exit
+/* if everything ok */
+"ALLOC F(WE) DA("datasetName") SHR REUSE"
+"ALLOC F(WY) DA(*) lrecl(80) recfm(f) reuse" /* <- terminal */
+if rc <> 0 then
+  do
+     say 'file allocation failed'
+     exit rc
+  end
+"EXECIO * DISKR WE (FINIS" /* (without setem = put data to stack) */
+readrc = rc
+if readrc <> 0 then
+  do
+   say 'file reading invalid'
+   exit readrc
+  end
+say 'the number of elements read' queued()
+"EXECIO" queued() "DISKW WY (FINIS"
+"DELSTACK"
+"FREE F(WE WY)"
+exit
