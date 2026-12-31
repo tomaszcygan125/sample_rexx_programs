@@ -1,0 +1,26 @@
+/* this rexx code will */
+say 'please provide dataset name'
+Parse Pull datasetName
+say   sysdsn(datasetName)
+ if sysdsn(datasetName) \= 'OK' then
+   exit
+/* if everything ok */
+"ALLOC F(WE) DA("datasetName") SHR REUSE"
+if rc <> 0 then
+  do
+     say 'file allocation failed'
+     exit rc
+  end
+"EXECIO * DISKR WE (STEM rec. FINIS"
+readrc = rc
+"FREE F(WE)"
+if readrc <> 0 then
+  do
+   say 'file reading invalid'
+   exit readrc
+  end
+say 'wypisanie rekordow : '
+do i=1 to rec.0
+  say rec.i
+end
+ 
