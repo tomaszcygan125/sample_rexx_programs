@@ -1,0 +1,22 @@
+/* this rexx routine will save output of time command */
+/* it will pring all the data in seperate lines' */
+call OUTTRAP 'line.'
+'time'
+call OUTTRAP 'OFF'
+/*say 'line.1' line.1 */
+say '--------------------------------------'
+timepos = pos('CPU',line.1)
+mytime = substr(line.1,6,timepos -7)
+say 'The current time is ' mytime
+usertimepos = pos('SESSION-',line.1)
+usertimepos= usertimepos+length('SESSION-')
+usertime=substr(line.1,usertimepos,8)
+say userid() 'has been logged on for' usertime
+usercpupos = pos('CPU-',line.1)
+usercpupos= usercpupos+length('CPU-')
+usercpu=substr(line.1,usercpupos,8)
+say 'The session has used '  usercpu 'CPU time'
+userserpos = pos('SERVICE-',line.1)
+userserpos= userserpos+length('SERVICE-')
+userser=substr(line.1,userserpos,5)
+say 'and '  userser 'service units.'
