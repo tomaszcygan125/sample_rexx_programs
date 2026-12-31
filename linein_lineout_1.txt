@@ -1,0 +1,27 @@
+/* rexx code */
+say 'please provide dataset name'
+Parse Pull datasetName
+say   sysdsn(datasetName)
+ if sysdsn(datasetName) \= 'OK' then
+   exit
+"ALLOC F(WE) DA("datasetName") SHR REUSE"
+if rc <>0 then
+  do
+    say 'file allocation failed'
+    exit rc
+  end
+err=1
+do while lines('&WE') = 1 /* if the next line exists */
+    line = linein('&WE')
+    call lineout ,line
+    err=err+1
+    if err>100 then
+      do
+       say 'infinite loop '
+       exit 8
+      end
+end
+call stream '&WE','C','CLOSE' /* close the file */
+"FREE F(WE)"
+exit 0
+ 
