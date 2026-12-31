@@ -1,0 +1,18 @@
+/* rexx code */
+say 'you will be prompted to provide 10 lines'
+/* allocation of the output file */
+"ALLOC F(OUT) DA('"USERID()".ES52.EXEC(strmio)') SHR REUSE"
+if rc<>0 then
+ do
+   say 'invalid file allocation'
+   exit rc
+ end
+ /* accept user input */
+do i=1 to 10
+   say 'please provide line no. ' i ' : '
+   call lineout '&out',linein()
+end
+call stream '&OUT','C','CLOSE'
+"FREE F(OUT)"
+exit
+ 
