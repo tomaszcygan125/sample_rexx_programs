@@ -1,4 +1,4 @@
-/* this rexx code will */
+/* this rexx code will read a file using EXECIO command, user provides the datasetname*/
 say 'please provide dataset name'
 Parse Pull datasetName
 say   sysdsn(datasetName)
